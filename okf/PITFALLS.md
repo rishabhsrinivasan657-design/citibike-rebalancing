@@ -6,40 +6,40 @@ No AI involved. For each question, the **correct** answer comes from the approve
 |---|---|---|
 | Using UTC dates (days end at 8pm New York time) | **4 of 6** | 12% off (median) |
 | Counting minutes when the recorder was down | **0 of 6** | – |
-| Ignoring whether the station is renting | **2 of 3** | 1644% off (median) |
-| Ignoring whether the station accepts returns | **2 of 3** | 212% off (median) |
+| Ignoring whether the station is renting | **2 of 3** | 2250% off (median) |
+| Ignoring whether the station accepts returns | **2 of 3** | 128% off (median) |
 | Coverage as 'minutes that have data' | **0 of 2** | – |
-| A simple '6+ bikes in 3 minutes' van rule, all regions | **4 of 4** | 207% off (median) |
+| A simple '6+ bikes in 3 minutes' van rule, all regions | **4 of 4** | 167% off (median) |
 | Station codes treated as numbers | **0 of 3** | – |
 
 ## Per question
 
 | Question | Correct (approved metric) | Mistake | Mistaken answer | Changed? |
 |---|---|---|---|---|
-| Station empty longest, midtown, 2026-11-23 | E 53 St & Madison Ave (669) | Using UTC dates (days end at 8pm New York time) | E 53 St & Madison Ave (588) | **yes** |
-| Station empty longest, midtown, 2026-11-23 | E 53 St & Madison Ave (669) | Counting minutes when the recorder was down | E 53 St & Madison Ave (669) | no |
-| Station empty longest, midtown, 2026-11-23 | E 53 St & Madison Ave (669) | Ignoring whether the station is renting | 6 Ave & W 34 St / Broadway & W 41 St … (1440) | **yes** |
-| Station empty longest, all, 2026-11-23 | E 174 St & Longfellow Ave (1440) | Using UTC dates (days end at 8pm New York time) | Arlington Ave & Wilkinson Ave / E 174 St & Longfellow Ave (1440) | no |
-| Station empty longest, all, 2026-11-23 | E 174 St & Longfellow Ave (1440) | Counting minutes when the recorder was down | E 174 St & Longfellow Ave (1440) | no |
-| Station empty longest, all, 2026-11-23 | E 174 St & Longfellow Ave (1440) | Ignoring whether the station is renting | 10 Ave & W 215 St / 18 St & 27 Ave … (1440) | no |
-| Station empty longest, downtown, 2026-11-22 | Centre St & Chambers St (44) | Using UTC dates (days end at 8pm New York time) | Centre St & Chambers St (65) | **yes** |
-| Station empty longest, downtown, 2026-11-22 | Centre St & Chambers St (44) | Counting minutes when the recorder was down | Centre St & Chambers St (44) | no |
-| Station empty longest, downtown, 2026-11-22 | Centre St & Chambers St (44) | Ignoring whether the station is renting | Vesey St & Church St / Vesey St & Greenwich St (1440) | **yes** |
-| Station full longest, midtown, 2026-11-23 | E 47 St & Park Ave (561) | Using UTC dates (days end at 8pm New York time) | 1 Ave & E 42 St (608) | **yes** |
-| Station full longest, midtown, 2026-11-23 | E 47 St & Park Ave (561) | Counting minutes when the recorder was down | E 47 St & Park Ave (561) | no |
-| Station full longest, midtown, 2026-11-23 | E 47 St & Park Ave (561) | Ignoring whether the station accepts returns | 6 Ave & W 34 St / Broadway & W 41 St … (1440) | **yes** |
-| Station full longest, all, 2026-11-22 | 21 Ave & 80 St / 55 Ave & 97 Pl … (1440) | Using UTC dates (days end at 8pm New York time) | 21 Ave & 80 St / 55 Ave & 97 Pl … (1440) | no |
-| Station full longest, all, 2026-11-22 | 21 Ave & 80 St / 55 Ave & 97 Pl … (1440) | Counting minutes when the recorder was down | 21 Ave & 80 St / 55 Ave & 97 Pl … (1440) | no |
-| Station full longest, all, 2026-11-22 | 21 Ave & 80 St / 55 Ave & 97 Pl … (1440) | Ignoring whether the station accepts returns | 18 St & 27 Ave / 2 Ave & 36 St … (1440) | no |
-| Station full longest, union square, 2026-11-23 | MacDougal St & Washington Sq (391) | Using UTC dates (days end at 8pm New York time) | LaGuardia Pl & W 3 St (436) | **yes** |
-| Station full longest, union square, 2026-11-23 | MacDougal St & Washington Sq (391) | Counting minutes when the recorder was down | MacDougal St & Washington Sq (391) | no |
-| Station full longest, union square, 2026-11-23 | MacDougal St & Washington Sq (391) | Ignoring whether the station accepts returns | W 15 St & 7 Ave (1440) | **yes** |
-| Van drop-off visits, midtown, 2026-11-23 | 8 | A simple '6+ bikes in 3 minutes' van rule, all regions | 55 | **yes** |
-| Van pickup visits, all, 2026-11-22 | 17 | A simple '6+ bikes in 3 minutes' van rule, all regions | 60 | **yes** |
-| Bikes dropped off by vans, all, 2026-11-23 | 449 | A simple '6+ bikes in 3 minutes' van rule, all regions | 1055 | **yes** |
-| Stations visited by vans, all, 2026-11-22 | 46 | A simple '6+ bikes in 3 minutes' van rule, all regions | 120 | **yes** |
-| Recorder coverage, 2026-11-23 | 1 | Coverage as 'minutes that have data' | 1 | no |
-| Recorder coverage, 2026-11-22 | 1 | Coverage as 'minutes that have data' | 1 | no |
+| Station empty longest, midtown, 2026-11-30 | Park Ave & E 41 St (718) | Using UTC dates (days end at 8pm New York time) | Park Ave & E 41 St (682) | **yes** |
+| Station empty longest, midtown, 2026-11-30 | Park Ave & E 41 St (718) | Counting minutes when the recorder was down | Park Ave & E 41 St (718) | no |
+| Station empty longest, midtown, 2026-11-30 | Park Ave & E 41 St (718) | Ignoring whether the station is renting | 6 Ave & W 34 St / Broadway & W 36 St … (1440) | **yes** |
+| Station empty longest, all, 2026-11-30 | 93 St & Roosevelt Ave (1440) | Using UTC dates (days end at 8pm New York time) | 93 St & Roosevelt Ave (1422) | **yes** |
+| Station empty longest, all, 2026-11-30 | 93 St & Roosevelt Ave (1440) | Counting minutes when the recorder was down | 93 St & Roosevelt Ave (1440) | no |
+| Station empty longest, all, 2026-11-30 | 93 St & Roosevelt Ave (1440) | Ignoring whether the station is renting | 18 St & 27 Ave / 2 Ave & 36 St … (1440) | no |
+| Station empty longest, downtown, 2026-11-29 | William St & Pine St (32) | Using UTC dates (days end at 8pm New York time) | William St & Pine St (32) | no |
+| Station empty longest, downtown, 2026-11-29 | William St & Pine St (32) | Counting minutes when the recorder was down | William St & Pine St (32) | no |
+| Station empty longest, downtown, 2026-11-29 | William St & Pine St (32) | Ignoring whether the station is renting | Vesey St & Church St / Vesey St & Greenwich St (1440) | **yes** |
+| Station full longest, midtown, 2026-11-30 | E 47 St & Park Ave (513) | Using UTC dates (days end at 8pm New York time) | E 47 St & Park Ave (813) | **yes** |
+| Station full longest, midtown, 2026-11-30 | E 47 St & Park Ave (513) | Counting minutes when the recorder was down | E 47 St & Park Ave (513) | no |
+| Station full longest, midtown, 2026-11-30 | E 47 St & Park Ave (513) | Ignoring whether the station accepts returns | 6 Ave & W 34 St / Broadway & W 36 St … (1440) | **yes** |
+| Station full longest, all, 2026-11-29 | 48 St & 2 Ave / Audubon Ave & W 179 St … (1440) | Using UTC dates (days end at 8pm New York time) | 48 St & 2 Ave / Audubon Ave & W 179 St … (1440) | no |
+| Station full longest, all, 2026-11-29 | 48 St & 2 Ave / Audubon Ave & W 179 St … (1440) | Counting minutes when the recorder was down | 48 St & 2 Ave / Audubon Ave & W 179 St … (1440) | no |
+| Station full longest, all, 2026-11-29 | 48 St & 2 Ave / Audubon Ave & W 179 St … (1440) | Ignoring whether the station accepts returns | 18 St & 27 Ave / 2 Ave & 36 St … (1440) | no |
+| Station full longest, union square, 2026-11-30 | Greenwich Ave & Charles St (820) | Using UTC dates (days end at 8pm New York time) | E 5 St & Cooper Sq (659) | **yes** |
+| Station full longest, union square, 2026-11-30 | Greenwich Ave & Charles St (820) | Counting minutes when the recorder was down | Greenwich Ave & Charles St (820) | no |
+| Station full longest, union square, 2026-11-30 | Greenwich Ave & Charles St (820) | Ignoring whether the station accepts returns | W 15 St & 7 Ave (1440) | **yes** |
+| Van drop-off visits, midtown, 2026-11-30 | 4 | A simple '6+ bikes in 3 minutes' van rule, all regions | 13 | **yes** |
+| Van pickup visits, all, 2026-11-29 | 13 | A simple '6+ bikes in 3 minutes' van rule, all regions | 40 | **yes** |
+| Bikes dropped off by vans, all, 2026-11-30 | 150 | A simple '6+ bikes in 3 minutes' van rule, all regions | 340 | **yes** |
+| Stations visited by vans, all, 2026-11-29 | 42 | A simple '6+ bikes in 3 minutes' van rule, all regions | 90 | **yes** |
+| Recorder coverage, 2026-11-30 | 1 | Coverage as 'minutes that have data' | 1 | no |
+| Recorder coverage, 2026-11-29 | 1 | Coverage as 'minutes that have data' | 1 | no |
 | Busiest station, all, 2026-09..2026-09 | W 21 St & 6 Ave (34637) | Station codes treated as numbers | W 21 St & 6 Ave (34637) | no |
 | Busiest station, midtown, 2026-08..2026-09 | W 31 St & 7 Ave (60737) | Station codes treated as numbers | W 31 St & 7 Ave (60737) | no |
 | Busiest station, williamsburg, 2026-09..2026-09 | Metropolitan Ave & Bedford Ave (24175) | Station codes treated as numbers | Metropolitan Ave & Bedford Ave (24175) | no |
