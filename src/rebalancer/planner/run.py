@@ -180,7 +180,7 @@ def predicted_rates(
     profile_features_path: Path | None = None,
 ) -> dict[str, dict[int, tuple[float, float]]]:
     """Step 4 predictions for every station, for the hours the plan covers."""
-    from rebalancer.forecast.predict import DemandModel, fetch_weather
+    from rebalancer.forecast.predict import DemandModel, recent_weather
 
     model_path = model_path or hub_file("models/demand.joblib")
     import joblib
@@ -197,7 +197,7 @@ def predicted_rates(
         extra("profile_recent", "recent_avg_departures" in needs),
     )
     with httpx.Client(timeout=30) as client:
-        weather = fetch_weather(client, start.date())
+        weather = recent_weather(client, start.date())
     hours = int((start.minute + minutes) // 60) + 1
     names = sorted({i.short_name for i in info if i.short_name})
     capacity = {i.short_name: float(i.capacity) for i in info if i.short_name}

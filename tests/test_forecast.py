@@ -221,3 +221,72 @@ def test_weather_fetch_retries_after_a_timeout(monkeypatch):
         weather = predict.fetch_weather(client, date(2026, 10, 20))
     assert len(calls) == 3
     assert list(weather.values()) == [(15.0, 0.0, 0.0, 10.0)]
+
+
+WEATHER_JSON = {
+    "hourly": {
+        "time": ["2026-10-20T12:00"],
+        "temperature_2m": [15.0],
+        "precipitation": [0.0],
+        "snowfall": [0.0],
+        "wind_speed_10m": [10.0],
+    }
+}
+
+
+def weather_service(monkeypatch, answers):
+    """A weather service giving these status codes in turn (the last one repeats)."""
+    import httpx
+
+    from rebalancer.forecast import predict
+
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(answers[min(len(calls), len(answers)) - 1], json=WEATHER_JSON)
+
+    monkeypatch.setattr(predict.time, "sleep", lambda _: None)
+    monkeypatch.setattr(predict, "_weather_cache", {}, raising=False)
+    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+
+
+def test_weather_rate_limit_is_reported_as_weather_unavailable(monkeypatch):
+    from rebalancer.forecast import predict
+
+    client, _ = weather_service(monkeypatch, [429])
+    with pytest.raises(predict.WeatherUnavailable):
+        predict.fetch_weather(client, date(2026, 10, 20))
+
+
+def test_weather_is_reused_for_an_hour(monkeypatch):
+    from rebalancer.forecast import predict
+
+    client, calls = weather_service(monkeypatch, [200])
+    day = date(2026, 10, 20)
+    first = predict.recent_weather(client, day, now=0)
+    assert predict.recent_weather(client, day, now=3599) == first
+    assert len(calls) == 1
+    predict.recent_weather(client, day, now=3601)
+    assert len(calls) == 2
+
+
+def test_weather_is_fetched_separately_for_each_day(monkeypatch):
+    from rebalancer.forecast import predict
+
+    client, calls = weather_service(monkeypatch, [200])
+    predict.recent_weather(client, date(2026, 10, 20), now=0)
+    predict.recent_weather(client, date(2026, 10, 21), now=0)
+    assert len(calls) == 2
+
+
+def test_failed_weather_is_not_asked_again_for_five_minutes(monkeypatch):
+    from rebalancer.forecast import predict
+
+    client, calls = weather_service(monkeypatch, [429, 429, 429, 429, 200])
+    day = date(2026, 10, 20)
+    for now in (0, 299):
+        with pytest.raises(predict.WeatherUnavailable):
+            predict.recent_weather(client, day, now=now)
+    assert len(calls) == 4  # one round of retries, not two
+    assert predict.recent_weather(client, day, now=301)

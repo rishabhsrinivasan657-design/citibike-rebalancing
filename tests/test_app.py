@@ -73,6 +73,27 @@ def test_live_plan_with_model_unavailable_falls_back_to_averages():
     assert "runs out of bikes" in a["status"] and a["colour"] == [215, 48, 39]
 
 
+def test_live_plan_without_weather_falls_back_to_averages():
+    from rebalancer.app_core import NY, live_plan
+    from rebalancer.forecast.predict import WeatherUnavailable
+
+    def no_weather(*_):
+        raise WeatherUnavailable("429 Too Many Requests")
+
+    out = live_plan(
+        "midtown",
+        1,
+        60,
+        True,
+        PROFILE,
+        fake_live(),
+        datetime(2026, 10, 20, 8, 0, tzinfo=NY),
+        rates_fn=no_weather,
+    )
+    assert out.demand_source == "12-month averages (the weather forecast isn't available right now)"
+    assert out.moves and out.moves[0]["Drop at"] == "Station a"
+
+
 def test_live_plan_uses_predictions_when_available():
     from rebalancer.app_core import NY, live_plan
 

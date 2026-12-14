@@ -85,7 +85,7 @@ def live_plan(
 
     rates, source = None, "12-month averages"
     if use_model:
-        from rebalancer.forecast.predict import ModelNotApproved
+        from rebalancer.forecast.predict import ModelNotApproved, WeatherUnavailable
 
         try:
             from rebalancer.planner import run as planner_run
@@ -94,6 +94,8 @@ def live_plan(
             source = "Step 4 predictions (live weather forecast)"
         except ModelNotApproved:
             source = "12-month averages (the prediction model isn't approved)"
+        except WeatherUnavailable:
+            source = "12-month averages (the weather forecast isn't available right now)"
 
     inst = build_instance(profile_rows, info, status, zone, start, day_type, params, rates)
     result = make_plan(inst)

@@ -30,6 +30,15 @@ class ModelNotApproved(Exception):
     """The saved model didn't beat the averages on its test month."""
 
 
+class WeatherUnavailable(Exception):
+    """The weather service didn't answer, so the model has nothing to predict from."""
+
+
+WEATHER_REUSE_S = 3600  # forecasts barely change within an hour
+WEATHER_RETRY_S = 300  # after a failure, leave the service alone for a while
+_weather_cache: dict[date, tuple[float, Weather | WeatherUnavailable]] = {}
+
+
 def daylight_hours(day: date) -> float:
     """Same formula as train.DAYLIGHT_SQL."""
     import math
@@ -63,9 +72,9 @@ def fetch_weather(client: httpx.Client, day: date, retries: int = 4) -> Weather:
             resp = client.get(LIVE_URL if recent else ARCHIVE_URL, params=params)
             resp.raise_for_status()
             break
-        except httpx.HTTPError:
+        except httpx.HTTPError as exc:
             if attempt + 1 == retries:
-                raise
+                raise WeatherUnavailable(str(exc)) from exc
             time.sleep(2**attempt)
     h = resp.json()["hourly"]
     return {
@@ -77,6 +86,27 @@ def fetch_weather(client: httpx.Client, day: date, retries: int = 4) -> Weather:
         )
         for i, t in enumerate(h["time"])
     }
+
+
+def recent_weather(client: httpx.Client, day: date, now: float | None = None) -> Weather:
+    """fetch_weather, reusing the last answer. The app replans on every click, and
+    Streamlit's shared servers hit Open-Meteo's rate limit (Dec 2026), so failures
+    are remembered too, for a shorter time."""
+    now = time.monotonic() if now is None else now
+    if day in _weather_cache:
+        fetched_at, answer = _weather_cache[day]
+        failed = isinstance(answer, WeatherUnavailable)
+        if now - fetched_at < (WEATHER_RETRY_S if failed else WEATHER_REUSE_S):
+            if failed:
+                raise WeatherUnavailable(str(answer))
+            return answer
+    try:
+        answer = fetch_weather(client, day)
+    except WeatherUnavailable as exc:
+        _weather_cache[day] = (now, exc)
+        raise
+    _weather_cache[day] = (now, answer)
+    return answer
 
 
 @dataclass
