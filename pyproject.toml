@@ -34,6 +34,7 @@ transform = [
 collector = "rebalancer.ingest.collector:main"
 lake-sink = "rebalancer.ingest.sink:main"
 recorder = "rebalancer.ingest.recorder:main"
+web-app = "rebalancer.web.app:main"
 coverage-report = "rebalancer.quality.coverage:main"
 backfill = "rebalancer.backfill.cli:main"
 plan-moves = "rebalancer.planner.run:main"
@@ -53,6 +54,10 @@ forecast-train = "rebalancer.forecast.train:main"
 app = [
     "pydeck>=0.9",
     "streamlit>=1.39",
+]
+web = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
 ]
 agent = [
     "anthropic>=1.0",
