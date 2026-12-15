@@ -60,6 +60,16 @@ class Reuse:
             return value
 
 
+class Page(StaticFiles):
+    """The page's files, re-checked on every visit (cheap: unchanged files answer 304), so
+    after a deploy no browser mixes a cached old page with new scripts."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 class PlanRequest(BaseModel):
     zone: str = "midtown"
     vans: int = Field(3, ge=1, le=6)
@@ -193,7 +203,7 @@ def create_app(
         return FileResponse(path, media_type="application/json")
 
     if static_dir:  # after the API routes, so /api/... never falls through to a file
-        app.mount("/", StaticFiles(directory=static_dir, html=True), name="page")
+        app.mount("/", Page(directory=static_dir, html=True), name="page")
 
     return app
 

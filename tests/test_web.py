@@ -194,3 +194,10 @@ def test_replay_file_is_served_gzipped(make_client, replays):
 def test_unknown_or_unsafe_morning_is_404(make_client, replays, name):
     r = make_client(replay_dir=replays).get(f"/api/replay/{name}")
     assert r.status_code == 404
+
+
+@pytest.mark.parametrize("path", ["/", "/app.js", "/style.css"])
+def test_page_files_are_rechecked_on_every_visit(client, path):
+    # after a deploy, a browser must not mix a cached old page with new scripts
+    r = client.get(path)
+    assert r.status_code == 200 and r.headers["cache-control"] == "no-cache"

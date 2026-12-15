@@ -1,6 +1,6 @@
 # 3D city app: design
 
-Date: 2026-12-15. Status: draft, waiting for approval.
+Date: 2026-12-15. Status: approved; milestones 1–3 built (replay data waits on its first CI run).
 
 ## Why
 

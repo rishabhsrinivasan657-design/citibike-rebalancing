@@ -2,7 +2,7 @@
 /* global maplibregl, deck */
 
 export const C = {
-  full: [255, 176, 64], empty: [79, 184, 255], ok: [178, 194, 232], van: [88, 240, 160],
+  full: [255, 176, 64], empty: [79, 184, 255], ok: [178, 194, 232], van: [88, 240, 160], within: [196, 160, 255],
   glass: [170, 195, 240, 38], ink: [234, 240, 250],
 };
 
@@ -45,7 +45,7 @@ export const VIEWS = {
 export function makeMap(container) {
   const map = new maplibregl.Map({
     container, style, ...VIEWS.midtown, maxPitch: 80, antialias: true,
-    attributionControl: { compact: false, customAttribution: 'Bike counts: Citi Bike' },
+    attributionControl: { compact: false, customAttribution: 'Bike counts: Citi Bike · Replay streets: NYC Open Data' },
   });
   map.on('error', e => console.warn('map', e.error && e.error.message));
   map.on('load', () => {

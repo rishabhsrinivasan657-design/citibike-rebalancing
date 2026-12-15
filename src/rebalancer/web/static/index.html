@@ -16,22 +16,38 @@
 
 <section class="panel" id="about" aria-labelledby="title">
   <div class="top"><h1 id="title">Citi Bike, right now</h1><span id="clock"></span></div>
+  <div id="modes" hidden>
+    <span class="seg" role="group" aria-label="Mode"><button type="button" data-mode="live" aria-pressed="true">Live now</button><button type="button" data-mode="replay" aria-pressed="false">Replay</button></span>
+    <label class="replay-only"><span class="sr">Morning</span><select id="morning"></select></label>
+  </div>
+  <p id="mode-err" role="alert" hidden></p>
   <p id="note">Loading live counts…</p>
+  <p id="sim" class="replay-only"><b>Simulated riders.</b> Who rides where is invented from that hour's predicted riders. Starting bike counts and van moves come from the recording.</p>
   <ul id="legend">
     <li><span class="key tall full"></span>Almost full<b id="n-full"></b></li>
     <li><span class="key tall empty"></span>Almost empty<b id="n-empty"></b></li>
-    <li><span class="key tall ok"></span>Fine<b id="n-ok"></b></li>
-    <li><span class="key van"></span>Planned van moves<b id="n-moves"></b></li>
+    <li class="live-only"><span class="key tall ok"></span>Fine<b id="n-ok"></b></li>
+    <li class="live-only"><span class="key van"></span>Planned van moves<b id="n-moves"></b></li>
+    <li class="replay-only"><span class="key full"></span>Riding in<b id="n-in"></b></li>
+    <li class="replay-only"><span class="key empty"></span>Riding out<b id="n-out"></b></li>
+    <li class="replay-only"><span class="key within"></span>Within Midtown<b id="n-within"></b></li>
+    <li class="replay-only"><span class="key van"></span>Vans (the plan, driven)<b id="n-vans"></b></li>
   </ul>
 </section>
 
+<section class="panel replay-only" id="timeline" aria-label="Replay timeline">
+  <button id="play" type="button">Pause</button>
+  <input id="scrub" type="range" min="0" max="3600" step="1" value="0" aria-label="Time since 8:00am, in seconds">
+  <span class="seg" role="group" aria-label="Speed"><button type="button" data-x="4" aria-pressed="false">4×</button><button type="button" data-x="20" aria-pressed="true">20×</button><button type="button" data-x="60" aria-pressed="false">60×</button></span>
+</section>
+
 <nav class="panel" id="views" aria-label="View">
-  <button data-view="nyc" aria-pressed="false">New York</button><button data-view="midtown" aria-pressed="true">Midtown</button><button data-view="street" aria-pressed="false">Street</button>
+  <button data-view="nyc" aria-pressed="false">New York</button><button data-view="midtown" aria-pressed="true">Midtown</button><button data-view="street" aria-pressed="false">Street</button><button class="replay-only" data-view="bike" aria-pressed="false">Ride along</button><button class="replay-only" data-view="van" aria-pressed="false">Follow van</button>
 </nav>
 
 <details class="panel" id="planner" open>
-  <summary>Plan van moves</summary>
-  <form id="plan-form">
+  <summary><span class="live-only">Plan van moves</span><span class="replay-only">The planner's moves for this morning</span></summary>
+  <form id="plan-form" class="live-only">
     <label class="row">Area <select id="zone" name="zone"></select></label>
     <label class="row">Vans <input id="vans" name="vans" type="range" min="1" max="6" value="3"><output id="vans-out" for="vans">3</output></label>
     <div class="row" role="group" aria-label="Plan ahead">Ahead
