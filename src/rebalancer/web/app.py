@@ -14,9 +14,11 @@ import threading
 import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from rebalancer.app_core import LivePlan, live_plan
@@ -24,6 +26,7 @@ from rebalancer.ingest.gbfs import StationInformation, StationStatus
 from rebalancer.planner.run import ZONES
 
 Live = tuple[list[StationInformation], list[StationStatus]]
+STATIC = Path(__file__).parent / "static"  # the 3D page
 
 PLAN_REUSE_S = 60  # same settings within a minute: same plan (counts update once a minute)
 LIVE_REUSE_S = 60
@@ -118,6 +121,7 @@ def create_app(
     now: Callable[[], datetime],
     rates_fn=None,
     clock: Callable[[], float] = time.monotonic,
+    static_dir: Path | None = STATIC,
 ) -> FastAPI:
     app = FastAPI(title="Citi Bike van planner")
     plans, feed, averages = (Reuse(s, clock) for s in (PLAN_REUSE_S, LIVE_REUSE_S, PROFILE_REUSE_S))
@@ -155,6 +159,9 @@ def create_app(
             return plan_json(result, req.zone, counts_time(live))
 
         return plans.get(tuple(req.model_dump().values()), solve)
+
+    if static_dir:  # after the API routes, so /api/... never falls through to a file
+        app.mount("/", StaticFiles(directory=static_dir, html=True), name="page")
 
     return app
 

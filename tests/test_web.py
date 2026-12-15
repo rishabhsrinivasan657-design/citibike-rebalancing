@@ -145,3 +145,13 @@ def test_plan_when_the_planner_fails_says_so(make_client, failure):
 
     r = make_client(rates_fn=broken).post("/api/plan", json={"use_model": True})
     assert r.status_code == 503 and "plan" in r.json()["detail"]
+
+
+def test_page_is_served(client):
+    r = client.get("/")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "Citi Bike" in r.text
+
+
+def test_unknown_api_path_is_404(client):
+    assert client.get("/api/nope").status_code == 404

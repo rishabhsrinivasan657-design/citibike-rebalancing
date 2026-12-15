@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citi Bike, right now</title>
+<meta name="description" content="Every Citi Bike station in New York in 3D, live, with a van plan that keeps riders from finding no bike or no dock.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/deck.gl@9.1.14/dist.min.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="map"></div>
+
+<section class="panel" id="about" aria-labelledby="title">
+  <div class="top"><h1 id="title">Citi Bike, right now</h1><span id="clock"></span></div>
+  <p id="note">Loading live counts…</p>
+  <ul id="legend">
+    <li><span class="key tall full"></span>Almost full<b id="n-full"></b></li>
+    <li><span class="key tall empty"></span>Almost empty<b id="n-empty"></b></li>
+    <li><span class="key tall ok"></span>Fine<b id="n-ok"></b></li>
+    <li><span class="key van"></span>Planned van moves<b id="n-moves"></b></li>
+  </ul>
+</section>
+
+<nav class="panel" id="views" aria-label="View">
+  <button data-view="nyc" aria-pressed="false">New York</button><button data-view="midtown" aria-pressed="true">Midtown</button><button data-view="street" aria-pressed="false">Street</button>
+</nav>
+
+<details class="panel" id="planner" open>
+  <summary>Plan van moves</summary>
+  <form id="plan-form">
+    <label class="row">Area <select id="zone" name="zone"></select></label>
+    <label class="row">Vans <input id="vans" name="vans" type="range" min="1" max="6" value="3"><output id="vans-out" for="vans">3</output></label>
+    <div class="row" role="group" aria-label="Plan ahead">Ahead
+      <span class="seg"><button type="button" data-min="30" aria-pressed="false">30 min</button><button type="button" data-min="60" aria-pressed="true">60</button><button type="button" data-min="90" aria-pressed="false">90</button></span>
+    </div>
+    <label class="check"><input id="model" type="checkbox" checked> Use the prediction model</label>
+    <button id="plan" class="primary" type="submit">Plan</button>
+  </form>
+  <p id="plan-err" role="alert" hidden></p>
+  <div id="result" hidden>
+    <p id="when"></p>
+    <dl id="score">
+      <div><dt>Miss out, no vans</dt><dd id="s-before"></dd></div>
+      <div><dt>With the plan</dt><dd id="s-after"></dd></div>
+      <div><dt>Bikes moved</dt><dd id="s-bikes"></dd></div>
+      <div><dt>Van trips</dt><dd id="s-trips"></dd></div>
+    </dl>
+    <ol id="moves"></ol>
+    <p class="fine">"Miss out" means riders expected to find no bike or no free dock. It's an estimate. Arcs are the plan, not where vans are.</p>
+  </div>
+</details>
+
+<section class="panel" id="station" hidden aria-live="polite"></section>
+<div id="msg">Loading New York…</div>
+</body>
+</html>

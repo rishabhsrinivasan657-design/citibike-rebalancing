@@ -6,7 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --frozen --group transform --extra app --extra agent
+      - run: uv sync --frozen --group transform --extra app --extra agent --extra web
       - run: make lint
       - run: make test
       - run: make test-dbt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/web/*.test.mjs  # the 3D page's logic
