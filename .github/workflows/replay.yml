@@ -1,0 +1,62 @@
+# Builds the 3D app's replay data: one JSON per recorded morning in app/recorded/,
+# with the planner's van moves driven along NYC street centrelines and simulated riders.
+# Street data comes from NYC Open Data (never Overpass). The files are committed to
+# src/rebalancer/web/replay/, where the server serves them.
+name: replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/recorded/**"
+      - "src/rebalancer/web/replay_build.py"
+      - ".github/workflows/replay.yml"
+
+permissions:
+  contents: write # commits the built files (pushes made with this token start no new run)
+
+concurrency:
+  group: replay
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --no-dev --extra app --extra web
+
+      - name: Fetch Manhattan street centrelines (NYC Open Data)
+        run: |
+          curl -sS --fail --retry 3 --retry-delay 10 -G \
+            'https://data.cityofnewyork.us/resource/inkn-q76z.geojson' \
+            --data-urlencode '$where=within_box(the_geom,40.776,-74.010,40.732,-73.955)' \
+            --data-urlencode '$limit=20000' \
+            -o "$RUNNER_TEMP/streets.geojson"
+          ls -l "$RUNNER_TEMP/streets.geojson"
+
+      - name: Build one file per recorded morning
+        run: >
+          uv run python -m rebalancer.web.replay_build
+          "$RUNNER_TEMP/streets.geojson" src/rebalancer/web/replay app/recorded/*.json
+
+      - name: Check sizes
+        run: |
+          for f in src/rebalancer/web/replay/*.json; do
+            size=$(stat -c %s "$f")
+            echo "$f $size bytes"
+            [ "$size" -le 2500000 ] || { echo "::error::$f is over 2.5 MB"; exit 1; }
+          done
+
+      - name: Commit the files if they changed
+        run: |
+          git add src/rebalancer/web/replay
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild replay data"
+          git pull --rebase origin main
+          git push origin HEAD:main

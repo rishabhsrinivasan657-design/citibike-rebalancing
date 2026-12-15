@@ -8,8 +8,10 @@ Run locally:  uv run --extra web web-app   (needs HF_TOKEN for the station avera
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -18,6 +20,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -27,6 +31,8 @@ from rebalancer.planner.run import ZONES
 
 Live = tuple[list[StationInformation], list[StationStatus]]
 STATIC = Path(__file__).parent / "static"  # the 3D page
+REPLAY = Path(__file__).parent / "replay"  # recorded mornings, built in CI (replay_build.py)
+MORNING = re.compile(r"\d{4}-\d{2}-\d{2}-\d{4}")
 
 PLAN_REUSE_S = 60  # same settings within a minute: same plan (counts update once a minute)
 LIVE_REUSE_S = 60
@@ -34,6 +40,7 @@ PROFILE_REUSE_S = 6 * 3600
 FEED_DOWN = "Citi Bike's live feed isn't responding right now. Try again in a minute."
 AVERAGES_DOWN = "The station averages couldn't be loaded right now."
 PLAN_FAILED = "Couldn't build a plan right now. Try again in a minute."
+NO_REPLAY = "No replay for that morning."
 log = logging.getLogger(__name__)
 
 
@@ -122,8 +129,10 @@ def create_app(
     rates_fn=None,
     clock: Callable[[], float] = time.monotonic,
     static_dir: Path | None = STATIC,
+    replay_dir: Path | None = REPLAY,
 ) -> FastAPI:
     app = FastAPI(title="Citi Bike van planner")
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
     plans, feed, averages = (Reuse(s, clock) for s in (PLAN_REUSE_S, LIVE_REUSE_S, PROFILE_REUSE_S))
 
     def fetched(source, reuse, message):
@@ -159,6 +168,29 @@ def create_app(
             return plan_json(result, req.zone, counts_time(live))
 
         return plans.get(tuple(req.model_dump().values()), solve)
+
+    def mornings() -> dict[str, Path]:
+        if not replay_dir or not replay_dir.is_dir():
+            return {}
+        return {p.stem: p for p in replay_dir.glob("*.json") if MORNING.fullmatch(p.stem)}
+
+    @app.get("/api/replay")
+    def replay_list() -> list[dict]:
+        out = []
+        for name, path in sorted(mornings().items()):
+            try:
+                label = json.loads(path.read_text()).get("label", name)
+            except (OSError, ValueError):
+                continue
+            out.append({"morning": name, "label": label})
+        return out
+
+    @app.get("/api/replay/{morning}")
+    def replay(morning: str) -> FileResponse:
+        path = mornings().get(morning)  # only names found in the folder: no path tricks
+        if path is None:
+            raise HTTPException(404, NO_REPLAY)
+        return FileResponse(path, media_type="application/json")
 
     if static_dir:  # after the API routes, so /api/... never falls through to a file
         app.mount("/", StaticFiles(directory=static_dir, html=True), name="page")

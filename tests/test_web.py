@@ -38,7 +38,7 @@ def make_client(calls, clock):
     from rebalancer.app_core import NY
     from rebalancer.web.app import create_app
 
-    def make(fetch=None, profile=None, rates_fn=None):
+    def make(fetch=None, profile=None, rates_fn=None, replay_dir=None):
         def counted_fetch():
             calls["fetch"] += 1
             return (fetch or fake_live)()
@@ -53,6 +53,7 @@ def make_client(calls, clock):
             now=lambda: datetime(2026, 10, 20, 8, 0, tzinfo=NY),
             clock=lambda: clock["t"],
             rates_fn=rates_fn,
+            replay_dir=replay_dir,
         )
         return TestClient(app)
 
@@ -155,3 +156,41 @@ def test_page_is_served(client):
 
 def test_unknown_api_path_is_404(client):
     assert client.get("/api/nope").status_code == 404
+
+
+@pytest.fixture
+def replays(tmp_path):
+    import json
+
+    for name, label in [("2026-11-17-0800", "Tue"), ("2026-11-16-0800", "Mon")]:
+        body = {"morning": name, "label": f"recorded at {label}", "rides": [[[0, 0]] * 400]}
+        (tmp_path / f"{name}.json").write_text(json.dumps(body))
+    (tmp_path / "notes.txt").write_text("not a morning")
+    return tmp_path
+
+
+def test_replay_list(make_client, replays):
+    r = make_client(replay_dir=replays).get("/api/replay")
+    assert r.status_code == 200
+    assert r.json() == [
+        {"morning": "2026-11-16-0800", "label": "recorded at Mon"},
+        {"morning": "2026-11-17-0800", "label": "recorded at Tue"},
+    ]
+
+
+def test_replay_list_is_empty_without_files(make_client, tmp_path):
+    assert make_client(replay_dir=tmp_path / "missing").get("/api/replay").json() == []
+
+
+def test_replay_file_is_served_gzipped(make_client, replays):
+    r = make_client(replay_dir=replays).get(
+        "/api/replay/2026-11-17-0800", headers={"Accept-Encoding": "gzip"}
+    )
+    assert r.status_code == 200 and r.headers["content-encoding"] == "gzip"
+    assert r.json()["morning"] == "2026-11-17-0800"
+
+
+@pytest.mark.parametrize("name", ["2026-11-18-0800", "..%2Fapp", "notes", "x.json", "..%2F..%2Fx"])
+def test_unknown_or_unsafe_morning_is_404(make_client, replays, name):
+    r = make_client(replay_dir=replays).get(f"/api/replay/{name}")
+    assert r.status_code == 404
