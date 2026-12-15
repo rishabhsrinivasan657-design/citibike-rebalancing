@@ -1,0 +1,1212 @@
+{
+ "label": "Midtown, weekday 08:00\u201309:00",
+ "start": "2026-11-16T08:00:00",
+ "source": "recorded at Mon Nov 16, 08:00 New York time; expected riders from the Step 4 model",
+ "depot": [
+  40.7536,
+  -73.9832
+ ],
+ "params": {
+  "vans": 3,
+  "van_capacity": 25,
+  "horizon_min": 60.0,
+  "late_grace_min": 10.0,
+  "max_receivers": 25,
+  "max_donors": 25,
+  "drive_cost_per_min": 0.01,
+  "max_stops": 4,
+  "solver_time_limit_s": 25
+ },
+ "stations": [
+  {
+   "id": "2c321ea3-e1dd-4d32-be70-bd158fe1f568",
+   "name": "W 44 St & 11 Ave",
+   "lat": 40.762009,
+   "lon": -73.996975,
+   "bikes": 11,
+   "docks": 65,
+   "departures": 26.344870547906353,
+   "arrivals": 10.625976675098965
+  },
+  {
+   "id": "66dc7659-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "FDR Drive & E 35 St",
+   "lat": 40.744219,
+   "lon": -73.97121214,
+   "bikes": 24,
+   "docks": 88,
+   "departures": 12.480148763204449,
+   "arrivals": 6.085399892715005
+  },
+  {
+   "id": "66dc8bfd-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Lexington Ave & E 29 St",
+   "lat": 40.74311555376486,
+   "lon": -73.98215353488922,
+   "bikes": 10,
+   "docks": 38,
+   "departures": 10.71201205672682,
+   "arrivals": 7.893188207101169
+  },
+  {
+   "id": "7c7cb750-6613-48a4-bfae-9240968f1fad",
+   "name": "E 26 St & 3 Ave",
+   "lat": 40.74069317733043,
+   "lon": -73.98160636425018,
+   "bikes": 12,
+   "docks": 25,
+   "departures": 7.9984652173831,
+   "arrivals": 4.378267773808623
+  },
+  {
+   "id": "1903998756008763590",
+   "name": "E 46 St & Madison Ave",
+   "lat": 40.755393,
+   "lon": -73.977601,
+   "bikes": 50,
+   "docks": 2,
+   "departures": 6.441152845220753,
+   "arrivals": 10.655388788412287
+  },
+  {
+   "id": "547cdccc-7864-4898-97c9-8798d924ef54",
+   "name": "6 Ave & W 34 St",
+   "lat": 40.74964,
+   "lon": -73.98805,
+   "bikes": 29,
+   "docks": 36,
+   "departures": 12.411904545060102,
+   "arrivals": 11.07386263418204
+  },
+  {
+   "id": "66dc3e89-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 31 St & 3 Ave",
+   "lat": 40.74394314,
+   "lon": -73.97966069,
+   "bikes": 7,
+   "docks": 53,
+   "departures": 13.677657769135402,
+   "arrivals": 10.702828529277967
+  },
+  {
+   "id": "66dc78c4-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "6 Ave & W 33 St",
+   "lat": 40.74901271,
+   "lon": -73.98848395,
+   "bikes": 18,
+   "docks": 53,
+   "departures": 20.324040503524515,
+   "arrivals": 22.118044254809487
+  },
+  {
+   "id": "66dc7e75-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 47 St & 1 Ave",
+   "lat": 40.75206862,
+   "lon": -73.96784384,
+   "bikes": 7,
+   "docks": 62,
+   "departures": 7.684997913932523,
+   "arrivals": 11.913766361798034
+  },
+  {
+   "id": "6fd61eee-d0ef-4580-9704-bd06b82bcb61",
+   "name": "E 56 St & Madison Ave",
+   "lat": 40.761573,
+   "lon": -73.972628,
+   "bikes": 31,
+   "docks": 1,
+   "departures": 2.4094173187422356,
+   "arrivals": 5.282326362143613
+  },
+  {
+   "id": "d29ea280-8b64-4a35-b12b-245525ae2a3a",
+   "name": "W 48 St & Rockefeller Plaza",
+   "lat": 40.75776935448309,
+   "lon": -73.97929430007935,
+   "bikes": 54,
+   "docks": 0,
+   "departures": 2.5298818166601085,
+   "arrivals": 18.074547427124063
+  },
+  {
+   "id": "e3470e29-934c-41f1-8fe7-82135ed2d620",
+   "name": "W 33 St & 10 Ave",
+   "lat": 40.753773368360385,
+   "lon": -73.99937599897385,
+   "bikes": 51,
+   "docks": 9,
+   "departures": 5.620911692484485,
+   "arrivals": 12.204765038317916
+  },
+  {
+   "id": "1791472201147965920",
+   "name": "W 54 St & 6 Ave",
+   "lat": 40.761865,
+   "lon": -73.977242,
+   "bikes": 62,
+   "docks": 0,
+   "departures": 2.665059656269699,
+   "arrivals": 25.636913980954354
+  },
+  {
+   "id": "2104286315955915532",
+   "name": "W 47 St & 6 Ave",
+   "lat": 40.758154,
+   "lon": -73.981957,
+   "bikes": 65,
+   "docks": 1,
+   "departures": 2.4163624982930108,
+   "arrivals": 25.636913980954354
+  },
+  {
+   "id": "2176372377229409502",
+   "name": "Broadway & W 36 St",
+   "lat": 40.751226078125995,
+   "lon": -73.98772201748262,
+   "bikes": 12,
+   "docks": 45,
+   "departures": 6.532846845299754,
+   "arrivals": 10.011479582346128
+  },
+  {
+   "id": "581d8683-c217-4f96-89cb-b5a94d780b83",
+   "name": "W 55 St & 6 Ave",
+   "lat": 40.763189,
+   "lon": -73.978434,
+   "bikes": 66,
+   "docks": 8,
+   "departures": 2.6757430997695,
+   "arrivals": 26.427494129937973
+  },
+  {
+   "id": "66db30e0-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 40 St & 5 Ave",
+   "lat": 40.752062307,
+   "lon": -73.9816324043,
+   "bikes": 50,
+   "docks": 40,
+   "departures": 7.178894672433306,
+   "arrivals": 28.8107157681948
+  },
+  {
+   "id": "66dc4bd9-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Broadway & W 29 St",
+   "lat": 40.7462009,
+   "lon": -73.98855723,
+   "bikes": 65,
+   "docks": 27,
+   "departures": 16.25098476464163,
+   "arrivals": 28.445638895414604
+  },
+  {
+   "id": "66dc73b0-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 47 St & 10 Ave",
+   "lat": 40.76269882,
+   "lon": -73.99301222,
+   "bikes": 10,
+   "docks": 28,
+   "departures": 9.3585133057168,
+   "arrivals": 4.962226231797077
+  },
+  {
+   "id": "66dc8a3d-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Lexington Ave & E 24 St",
+   "lat": 40.74025878,
+   "lon": -73.98409214,
+   "bikes": 36,
+   "docks": 40,
+   "departures": 14.872624987744134,
+   "arrivals": 15.037328717340326
+  },
+  {
+   "id": "66dea8ff-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 44 St & 2 Ave",
+   "lat": 40.75118387463277,
+   "lon": -73.97138714790344,
+   "bikes": 5,
+   "docks": 31,
+   "departures": 7.3457875804679835,
+   "arrivals": 13.414731996470948
+  },
+  {
+   "id": "2c366f4b-8319-41bf-ab8e-2fba3a952feb",
+   "name": "W 42 St & 6 Ave",
+   "lat": 40.75492,
+   "lon": -73.98455,
+   "bikes": 52,
+   "docks": 0,
+   "departures": 15.582427593286026,
+   "arrivals": 26.263932233495822
+  },
+  {
+   "id": "66dc2172-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "1 Ave & E 44 St",
+   "lat": 40.75001986,
+   "lon": -73.96905301,
+   "bikes": 32,
+   "docks": 53,
+   "departures": 7.4253110587371625,
+   "arrivals": 13.759782508277263
+  },
+  {
+   "id": "1794096976946852066",
+   "name": "W 27 St & 6 Ave",
+   "lat": 40.74526,
+   "lon": -73.99062,
+   "bikes": 60,
+   "docks": 3,
+   "departures": 13.346976228942973,
+   "arrivals": 19.536586603176673
+  },
+  {
+   "id": "29b63342-02ab-4a62-be64-d3e59c0e1988",
+   "name": "E 33 St & Park Ave",
+   "lat": 40.74652543,
+   "lon": -73.98214281,
+   "bikes": 17,
+   "docks": 52,
+   "departures": 11.209965642073755,
+   "arrivals": 8.40633370785876
+  },
+  {
+   "id": "66dc17df-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 45 St & 3 Ave",
+   "lat": 40.75255434,
+   "lon": -73.97282625,
+   "bikes": 21,
+   "docks": 22,
+   "departures": 5.9388642763292285,
+   "arrivals": 16.275598369227435
+  },
+  {
+   "id": "66dc1c5c-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 24 St & 7 Ave",
+   "lat": 40.74487634,
+   "lon": -73.99529885,
+   "bikes": 24,
+   "docks": 48,
+   "departures": 16.42487281178161,
+   "arrivals": 18.751121604609757
+  },
+  {
+   "id": "88c1303b-3349-4591-bf08-c7e40cf3537a",
+   "name": "Hudson Blvd W & W 36 St",
+   "lat": 40.75676475086503,
+   "lon": -73.99971440439913,
+   "bikes": 20,
+   "docks": 21,
+   "departures": 13.314877372632282,
+   "arrivals": 23.79805556075603
+  },
+  {
+   "id": "1e226f22-034f-4b99-8184-a8eaa591fbd8",
+   "name": "E 44 St & Lexington Ave",
+   "lat": 40.752643,
+   "lon": -73.974996,
+   "bikes": 33,
+   "docks": 14,
+   "departures": 16.253922284290063,
+   "arrivals": 24.00841000224569
+  },
+  {
+   "id": "2098359443836787630",
+   "name": "Park Ave & E 40 St",
+   "lat": 40.75112,
+   "lon": -73.97851,
+   "bikes": 45,
+   "docks": 27,
+   "departures": 8.337626174908568,
+   "arrivals": 23.1601484612093
+  },
+  {
+   "id": "2171919049376995084",
+   "name": "10 Ave & W 34 St",
+   "lat": 40.75476986284269,
+   "lon": -73.99914588449698,
+   "bikes": 29,
+   "docks": 0,
+   "departures": 8.370887184602148,
+   "arrivals": 11.6721279083439
+  },
+  {
+   "id": "64f0f28c-bedc-42d5-b107-ecdd48fc30cd",
+   "name": "Broadway & W 48 St",
+   "lat": 40.76017739537783,
+   "lon": -73.98486793041229,
+   "bikes": 98,
+   "docks": 0,
+   "departures": 12.896787673785598,
+   "arrivals": 26.319643290777044
+  },
+  {
+   "id": "66db3997-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 48 St & 3 Ave",
+   "lat": 40.7546011026,
+   "lon": -73.971878855,
+   "bikes": 24,
+   "docks": 49,
+   "departures": 9.612997016123337,
+   "arrivals": 26.592872409962435
+  },
+  {
+   "id": "66dc28bd-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 56 St & 3 Ave",
+   "lat": 40.75934501,
+   "lon": -73.96759673,
+   "bikes": 16,
+   "docks": 59,
+   "departures": 12.021934546508874,
+   "arrivals": 26.910910298744653
+  },
+  {
+   "id": "c638ec67-9ac0-416f-944f-619926144931",
+   "name": "E 40 St & Park Ave",
+   "lat": 40.750756,
+   "lon": -73.978326,
+   "bikes": 55,
+   "docks": 67,
+   "departures": 6.974993119287894,
+   "arrivals": 26.077967867030402
+  },
+  {
+   "id": "0fde06c2-632c-46a9-8866-f4e855604f74",
+   "name": "Broadway & W 38 St",
+   "lat": 40.7529728216068,
+   "lon": -73.98734897375107,
+   "bikes": 9,
+   "docks": 58,
+   "departures": 12.840828194865443,
+   "arrivals": 26.799741282285378
+  },
+  {
+   "id": "2af3ecc3-4f43-468a-a7cc-bb4804ee3e7a",
+   "name": "E 43 St & Madison Ave",
+   "lat": 40.75354681867074,
+   "lon": -73.97896572947502,
+   "bikes": 46,
+   "docks": 6,
+   "departures": 25.799274508638824,
+   "arrivals": 29.574855620297164
+  },
+  {
+   "id": "66dc1e55-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 49 St & 8 Ave",
+   "lat": 40.76227205,
+   "lon": -73.98788205,
+   "bikes": 20,
+   "docks": 44,
+   "departures": 12.553287011553545,
+   "arrivals": 7.634421365961768
+  },
+  {
+   "id": "9e9acfaf-0bbf-4bc2-a825-b2befb6bee55",
+   "name": "8 Ave & W 27 St",
+   "lat": 40.747968,
+   "lon": -73.996637,
+   "bikes": 33,
+   "docks": 15,
+   "departures": 8.673234222868858,
+   "arrivals": 7.142655670917487
+  },
+  {
+   "id": "cb05443c-e68e-48f7-8d17-35353fa19d4d",
+   "name": "W 34 St & Hudson Blvd E",
+   "lat": 40.75516719072139,
+   "lon": -74.00059908628464,
+   "bikes": 56,
+   "docks": 0,
+   "departures": 7.568371445842392,
+   "arrivals": 11.781802143787132
+  },
+  {
+   "id": "05c5e17c-7aa9-49b7-9da3-9db4858ec1fc",
+   "name": "W 35 St & 9 Ave",
+   "lat": 40.75414519263519,
+   "lon": -73.9960889518261,
+   "bikes": 8,
+   "docks": 16,
+   "departures": 12.850728370624342,
+   "arrivals": 16.291346534211417
+  },
+  {
+   "id": "66dc6a86-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 24 St & Park Ave S",
+   "lat": 40.74096374,
+   "lon": -73.98602213,
+   "bikes": 61,
+   "docks": 13,
+   "departures": 15.58823354583368,
+   "arrivals": 26.947305233819904
+  },
+  {
+   "id": "66dca5f3-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 43 St & 2 Ave",
+   "lat": 40.75022392,
+   "lon": -73.97121414,
+   "bikes": 2,
+   "docks": 45,
+   "departures": 9.510803037519544,
+   "arrivals": 9.950429486608892
+  },
+  {
+   "id": "67f60e7e-397a-4e47-b7f9-d10bd67133b3",
+   "name": "W 51 St & Rockefeller Plaza",
+   "lat": 40.75973805251143,
+   "lon": -73.97811613976955,
+   "bikes": 48,
+   "docks": 0,
+   "departures": 1.8862447699727716,
+   "arrivals": 14.04014993967655
+  },
+  {
+   "id": "66db32fb-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 47 St & 2 Ave",
+   "lat": 40.75323098,
+   "lon": -73.97032517,
+   "bikes": 11,
+   "docks": 85,
+   "departures": 14.874752348445956,
+   "arrivals": 28.512205701988492
+  },
+  {
+   "id": "66dc48ef-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 44 St & 5 Ave",
+   "lat": 40.75500254,
+   "lon": -73.98014437,
+   "bikes": 62,
+   "docks": 0,
+   "departures": 2.9274633189318093,
+   "arrivals": 23.637175923118768
+  },
+  {
+   "id": "66dc75ec-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Broadway & W 51 St",
+   "lat": 40.76228826,
+   "lon": -73.98336183,
+   "bikes": 74,
+   "docks": 0,
+   "departures": 7.949293782436931e-05,
+   "arrivals": 0.00016926473914051783
+  },
+  {
+   "id": "66dc9068-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Central Park S & 6 Ave",
+   "lat": 40.76590936,
+   "lon": -73.97634151,
+   "bikes": 48,
+   "docks": 22,
+   "departures": 9.898719283735062,
+   "arrivals": 26.925595682012325
+  },
+  {
+   "id": "1960021358478625244",
+   "name": "W 27 St & 7 Ave",
+   "lat": 40.74665,
+   "lon": -73.99392,
+   "bikes": 38,
+   "docks": 35,
+   "departures": 14.262979925299412,
+   "arrivals": 19.004787039826134
+  },
+  {
+   "id": "1964061627836181486",
+   "name": "Central Park S & Grand Army Plaza",
+   "lat": 40.764555,
+   "lon": -73.973473,
+   "bikes": 51,
+   "docks": 28,
+   "departures": 2.7722373752023306,
+   "arrivals": 18.818614749936703
+  },
+  {
+   "id": "2637fed8-1e2a-460b-83eb-3eb32ace0f4e",
+   "name": "E 35 St & Madison Ave",
+   "lat": 40.74848023448579,
+   "lon": -73.98255586624146,
+   "bikes": 16,
+   "docks": 34,
+   "departures": 10.533071417935512,
+   "arrivals": 10.484589299797161
+  },
+  {
+   "id": "5c3c345d-1975-400d-a9d8-18815816886e",
+   "name": "5 Ave & E 30 St",
+   "lat": 40.7459849,
+   "lon": -73.98629487,
+   "bikes": 10,
+   "docks": 44,
+   "departures": 12.75654785323684,
+   "arrivals": 26.6631068190081
+  },
+  {
+   "id": "66dc2995-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 25 St & 6 Ave",
+   "lat": 40.74395411,
+   "lon": -73.99144871,
+   "bikes": 41,
+   "docks": 9,
+   "departures": 11.748368085185161,
+   "arrivals": 12.060413429571513
+  },
+  {
+   "id": "66dc82ef-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 43 St & 6 Ave",
+   "lat": 40.75527307,
+   "lon": -73.98316936,
+   "bikes": 62,
+   "docks": 0,
+   "departures": 2.1678461043479396,
+   "arrivals": 19.442573482050665
+  },
+  {
+   "id": "66de8a86-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 52 St & 6 Ave",
+   "lat": 40.76132983124814,
+   "lon": -73.97982001304626,
+   "bikes": 59,
+   "docks": 0,
+   "departures": 1.8003236067684032,
+   "arrivals": 11.026542749862221
+  },
+  {
+   "id": "93c28953-7e65-436e-9c5a-9d7ca0e3729f",
+   "name": "Lexington Ave & E 36 St",
+   "lat": 40.747573958954796,
+   "lon": -73.9788007736206,
+   "bikes": 5,
+   "docks": 18,
+   "departures": 7.406678124810777,
+   "arrivals": 6.644938225615986
+  },
+  {
+   "id": "c042a307-2d7d-4ee9-95b7-a7505a3428c2",
+   "name": "W 56 St & 8 Ave",
+   "lat": 40.765959181657976,
+   "lon": -73.98313522338867,
+   "bikes": 3,
+   "docks": 41,
+   "departures": 11.748885350741766,
+   "arrivals": 11.750831224312961
+  },
+  {
+   "id": "66dc1d0c-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "8 Ave & W 52 St",
+   "lat": 40.76370739,
+   "lon": -73.9851615,
+   "bikes": 6,
+   "docks": 21,
+   "departures": 12.984318585194854,
+   "arrivals": 11.419628297422786
+  },
+  {
+   "id": "66dc4fb5-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 39 St & 9 Ave",
+   "lat": 40.75645824,
+   "lon": -73.99372222,
+   "bikes": 0,
+   "docks": 39,
+   "departures": 6.538129408566324,
+   "arrivals": 6.208484597570966
+  },
+  {
+   "id": "66dc8025-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Park Ave & E 42 St",
+   "lat": 40.751873,
+   "lon": -73.977706,
+   "bikes": 49,
+   "docks": 35,
+   "departures": 26.111128213280644,
+   "arrivals": 31.361183696342824
+  },
+  {
+   "id": "b94cc90e-9ca2-4471-8371-23be051e0157",
+   "name": "7 Ave & Central Park S",
+   "lat": 40.7667405590595,
+   "lon": -73.9790689945221,
+   "bikes": 16,
+   "docks": 62,
+   "departures": 14.74727595963866,
+   "arrivals": 16.708144377935337
+  },
+  {
+   "id": "f72a253f-3cef-4da8-9591-0cbd3a692162",
+   "name": "W 40 St & 7 Ave",
+   "lat": 40.754818,
+   "lon": -73.988154,
+   "bikes": 2,
+   "docks": 37,
+   "departures": 12.214035013190065,
+   "arrivals": 13.618580609978183
+  },
+  {
+   "id": "66dc3a1a-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 32 St & Park Ave",
+   "lat": 40.7457121,
+   "lon": -73.98194829,
+   "bikes": 20,
+   "docks": 34,
+   "departures": 25.799274508638824,
+   "arrivals": 28.733256540492448
+  },
+  {
+   "id": "66ddbd20-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "8 Ave & W 31 St",
+   "lat": 40.7505853470215,
+   "lon": -73.9946848154068,
+   "bikes": 4,
+   "docks": 86,
+   "departures": 19.679791370361823,
+   "arrivals": 24.91338385066904
+  },
+  {
+   "id": "66dea6e1-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 58 St & Madison Ave",
+   "lat": 40.76302594280519,
+   "lon": -73.97209525108337,
+   "bikes": 62,
+   "docks": 0,
+   "departures": 3.1602592035111408,
+   "arrivals": 12.569361828387231
+  },
+  {
+   "id": "66dbc982-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 47 St & Park Ave",
+   "lat": 40.75510267,
+   "lon": -73.97498696,
+   "bikes": 51,
+   "docks": 0,
+   "departures": 8.853722934604864,
+   "arrivals": 25.748911589963946
+  },
+  {
+   "id": "66dc89ae-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "1 Ave & E 30 St",
+   "lat": 40.74144387,
+   "lon": -73.97536082,
+   "bikes": 38,
+   "docks": 0,
+   "departures": 16.852199514241093,
+   "arrivals": 13.819738669116212
+  },
+  {
+   "id": "1917312704757770810",
+   "name": "1 Ave & E 38 St",
+   "lat": 40.746202,
+   "lon": -73.971822,
+   "bikes": 26,
+   "docks": 7,
+   "departures": 20.53140918920326,
+   "arrivals": 15.90977474551517
+  },
+  {
+   "id": "1984510483573713186",
+   "name": "1 Ave & E 42 St",
+   "lat": 40.7487575,
+   "lon": -73.970127,
+   "bikes": 16,
+   "docks": 42,
+   "departures": 12.23684471991324,
+   "arrivals": 11.267680882581516
+  },
+  {
+   "id": "88e64257-298c-4b8d-8886-77b9b66dcec1",
+   "name": "W 50 St & 10 Ave",
+   "lat": 40.764734200065185,
+   "lon": -73.99194359779358,
+   "bikes": 8,
+   "docks": 42,
+   "departures": 16.521271303348257,
+   "arrivals": 6.363906698220911
+  },
+  {
+   "id": "06109e92-4363-445a-9743-0457f6799530",
+   "name": "Madison Ave & E 26 St",
+   "lat": 40.742684734875695,
+   "lon": -73.98671329021454,
+   "bikes": 14,
+   "docks": 58,
+   "departures": 5.640037930830973,
+   "arrivals": 26.699071564616663
+  },
+  {
+   "id": "66dc3f08-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 41 St & 8 Ave",
+   "lat": 40.75640548,
+   "lon": -73.9900262,
+   "bikes": 0,
+   "docks": 93,
+   "departures": 12.336552145680383,
+   "arrivals": 13.082943515186413
+  },
+  {
+   "id": "833bc8bc-3c32-4481-9c14-9a88aa7accec",
+   "name": "W 36 St & 9 Ave",
+   "lat": 40.75462324029105,
+   "lon": -73.99516761302948,
+   "bikes": 0,
+   "docks": 40,
+   "departures": 6.526576833417352,
+   "arrivals": 6.478801961004571
+  },
+  {
+   "id": "66dc2238-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Broadway & W 58 St",
+   "lat": 40.76695317,
+   "lon": -73.98169333,
+   "bikes": 33,
+   "docks": 35,
+   "departures": 25.621164459563477,
+   "arrivals": 25.28265371032354
+  },
+  {
+   "id": "66dd9fa6-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 48 St & 5 Ave",
+   "lat": 40.75724567911726,
+   "lon": -73.97805914282799,
+   "bikes": 51,
+   "docks": 6,
+   "departures": 5.1823955075022194,
+   "arrivals": 25.24263685575771
+  },
+  {
+   "id": "c5861c24-5ac1-41df-82f1-31748d03e868",
+   "name": "W 30 St & 8 Ave",
+   "lat": 40.74964702898657,
+   "lon": -73.99506707345266,
+   "bikes": 16,
+   "docks": 48,
+   "departures": 9.723059803100446,
+   "arrivals": 7.296041190768555
+  },
+  {
+   "id": "daefc84c-1b16-4220-8e1f-10ea4866fdc7",
+   "name": "Broadway & W 25 St",
+   "lat": 40.74286877312112,
+   "lon": -73.98918628692627,
+   "bikes": 103,
+   "docks": 3,
+   "departures": 13.160455366800653,
+   "arrivals": 28.55806570061517
+  },
+  {
+   "id": "053312f2-e77e-4674-b28b-ad357fbcb4ee",
+   "name": "8 Ave & W 49 St",
+   "lat": 40.76171227910671,
+   "lon": -73.98655101656914,
+   "bikes": 60,
+   "docks": 1,
+   "departures": 25.930134548863947,
+   "arrivals": 29.333542900679586
+  },
+  {
+   "id": "66dbcb2f-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Broadway & W 37 St",
+   "lat": 40.75172632,
+   "lon": -73.98753523,
+   "bikes": 29,
+   "docks": 26,
+   "departures": 4.000649090825834,
+   "arrivals": 8.333887958829473
+  },
+  {
+   "id": "66dc686c-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "8 Ave & W 33 St",
+   "lat": 40.75156757136795,
+   "lon": -73.99376901480953,
+   "bikes": 2,
+   "docks": 86,
+   "departures": 12.000341067167074,
+   "arrivals": 11.697274935841644
+  },
+  {
+   "id": "2227531312359792274",
+   "name": "W 44 St & 9 Ave",
+   "lat": 40.759632169100534,
+   "lon": -73.99155429633757,
+   "bikes": 2,
+   "docks": 26,
+   "departures": 8.570684702457013,
+   "arrivals": 5.467676371960925
+  },
+  {
+   "id": "454b4a83-d0b1-42a2-8163-261e2a9d6ab9",
+   "name": "Lexington Ave & E 26 St",
+   "lat": 40.741459,
+   "lon": -73.983293,
+   "bikes": 4,
+   "docks": 67,
+   "departures": 10.187133444131003,
+   "arrivals": 5.500540772359434
+  },
+  {
+   "id": "66dbe4db-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 31 St & 7 Ave",
+   "lat": 40.749156,
+   "lon": -73.9916,
+   "bikes": 3,
+   "docks": 80,
+   "departures": 19.84955954971265,
+   "arrivals": 27.952608585195428
+  },
+  {
+   "id": "66dc7323-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 26 St & 8 Ave",
+   "lat": 40.74734825,
+   "lon": -73.99723551,
+   "bikes": 10,
+   "docks": 54,
+   "departures": 7.698950642350708,
+   "arrivals": 3.5266447564692376
+  },
+  {
+   "id": "96e72113-3681-4d19-88bb-032e76720093",
+   "name": "W 35 St & 8 Ave",
+   "lat": 40.752762088742045,
+   "lon": -73.99280458705107,
+   "bikes": 5,
+   "docks": 39,
+   "departures": 5.566097037706439,
+   "arrivals": 6.973005182544378
+  },
+  {
+   "id": "66dbc551-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 56 St & 6 Ave",
+   "lat": 40.76340613,
+   "lon": -73.97722479,
+   "bikes": 47,
+   "docks": 4,
+   "departures": 6.44934789045258,
+   "arrivals": 18.29621443746996
+  },
+  {
+   "id": "66dc1d80-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 37 St & 10 Ave",
+   "lat": 40.75660359,
+   "lon": -73.9979009,
+   "bikes": 20,
+   "docks": 15,
+   "departures": 17.796375614447964,
+   "arrivals": 19.429616505449097
+  },
+  {
+   "id": "66dc2c78-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Broadway & W 53 St",
+   "lat": 40.76344058,
+   "lon": -73.98268129,
+   "bikes": 23,
+   "docks": 58,
+   "departures": 12.821102291818232,
+   "arrivals": 27.34131405447313
+  },
+  {
+   "id": "66dbcdfc-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 53 St & Lexington Ave",
+   "lat": 40.75828065,
+   "lon": -73.97069431,
+   "bikes": 45,
+   "docks": 11,
+   "departures": 8.329901304448065,
+   "arrivals": 18.9787894188618
+  },
+  {
+   "id": "66dc7b10-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 51 St & 6 Ave",
+   "lat": 40.7606597,
+   "lon": -73.98042047,
+   "bikes": 80,
+   "docks": 0,
+   "departures": 2.920147749727198,
+   "arrivals": 8.130838001853157
+  },
+  {
+   "id": "66dc840f-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 33 St & 5 Ave",
+   "lat": 40.74765947,
+   "lon": -73.98490707,
+   "bikes": 5,
+   "docks": 50,
+   "departures": 7.175651045158806,
+   "arrivals": 18.729112396648205
+  },
+  {
+   "id": "66dca682-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 45 St & 8 Ave",
+   "lat": 40.75929124,
+   "lon": -73.98859651,
+   "bikes": 19,
+   "docks": 45,
+   "departures": 8.739496216984625,
+   "arrivals": 6.674175239315224
+  },
+  {
+   "id": "904930bd-2671-4695-9c1a-8a894b041129",
+   "name": "6 Ave & W 45 St",
+   "lat": 40.756951,
+   "lon": -73.982631,
+   "bikes": 60,
+   "docks": 0,
+   "departures": 2.983005148567005,
+   "arrivals": 16.19141194520405
+  },
+  {
+   "id": "1893622839585237496",
+   "name": "2 Ave & E 31 St",
+   "lat": 40.74299,
+   "lon": -73.97711,
+   "bikes": 8,
+   "docks": 66,
+   "departures": 14.494557110523942,
+   "arrivals": 6.814076832553918
+  },
+  {
+   "id": "66dda55f-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 42 St & Dyer Ave",
+   "lat": 40.75898481399634,
+   "lon": -73.99379968643188,
+   "bikes": 1,
+   "docks": 28,
+   "departures": 5.792918227981356,
+   "arrivals": 3.401453938414555
+  },
+  {
+   "id": "b442a648-e9f4-4893-951a-64d258bc0e55",
+   "name": "W 50 St & 9 Ave",
+   "lat": 40.763604677958625,
+   "lon": -73.98917958140373,
+   "bikes": 0,
+   "docks": 16,
+   "departures": 6.0769343844890455,
+   "arrivals": 2.8295810099421215
+  },
+  {
+   "id": "61c82689-3f4c-495d-8f44-e71de8f04088",
+   "name": "E 33 St & 1 Ave",
+   "lat": 40.74322681432173,
+   "lon": -73.97449783980846,
+   "bikes": 64,
+   "docks": 11,
+   "departures": 25.703693196722632,
+   "arrivals": 20.547578897886094
+  },
+  {
+   "id": "70634bc4-4d90-42d4-8f6a-3f29fa8f7f77",
+   "name": "E 50 St & Park Ave",
+   "lat": 40.757334,
+   "lon": -73.974235,
+   "bikes": 30,
+   "docks": 1,
+   "departures": 1.890051843646456,
+   "arrivals": 18.101476346096774
+  },
+  {
+   "id": "cdb6e2aa-4da3-4ed7-9b13-ce626addf6b0",
+   "name": "2 Ave & E 29 St",
+   "lat": 40.741723510974715,
+   "lon": -73.97809267044067,
+   "bikes": 9,
+   "docks": 44,
+   "departures": 18.455674707350408,
+   "arrivals": 14.950401343732887
+  },
+  {
+   "id": "d7c56fef-1bf9-4315-85af-8638c534b402",
+   "name": "W 36 St & 7 Ave",
+   "lat": 40.752149,
+   "lon": -73.989539,
+   "bikes": 3,
+   "docks": 34,
+   "departures": 7.266004045469703,
+   "arrivals": 11.194374398333276
+  },
+  {
+   "id": "2208187693892730258",
+   "name": "8 Ave & W 55 St",
+   "lat": 40.765591,
+   "lon": -73.983846,
+   "bikes": 26,
+   "docks": 43,
+   "departures": 13.72871084098757,
+   "arrivals": 16.724327194769295
+  },
+  {
+   "id": "341730d7-a61d-499d-8c07-fa015f644e54",
+   "name": "W 37 St & Broadway",
+   "lat": 40.75227093837409,
+   "lon": -73.98770570755005,
+   "bikes": 73,
+   "docks": 6,
+   "departures": 2.41799613186807,
+   "arrivals": 9.785510862930362
+  },
+  {
+   "id": "821b19c1-ab13-4482-9580-770288a377a7",
+   "name": "Madison Ave & E 51 St",
+   "lat": 40.75863,
+   "lon": -73.97513,
+   "bikes": 37,
+   "docks": 0,
+   "departures": 1.4742682616405183,
+   "arrivals": 10.436461836623947
+  },
+  {
+   "id": "66dc4b4c-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 37 St & 5 Ave",
+   "lat": 40.75038009,
+   "lon": -73.98338988,
+   "bikes": 30,
+   "docks": 30,
+   "departures": 5.790741809767759,
+   "arrivals": 15.966609932752132
+  },
+  {
+   "id": "66dc7f02-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Park Ave & E 41 St",
+   "lat": 40.751581,
+   "lon": -73.97791,
+   "bikes": 91,
+   "docks": 16,
+   "departures": 10.2885298452507,
+   "arrivals": 23.109571962984113
+  },
+  {
+   "id": "66dc7c31-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 29 St & 9 Ave",
+   "lat": 40.7500727,
+   "lon": -73.99839279,
+   "bikes": 16,
+   "docks": 26,
+   "departures": 11.893826356432509,
+   "arrivals": 14.45457320975181
+  },
+  {
+   "id": "66dc7de9-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 43 St & 10 Ave",
+   "lat": 40.76009437,
+   "lon": -73.99461843,
+   "bikes": 2,
+   "docks": 114,
+   "departures": 19.965721051537166,
+   "arrivals": 6.348523503795843
+  },
+  {
+   "id": "66dc80b4-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 52 St & 5 Ave",
+   "lat": 40.75992262,
+   "lon": -73.97648516,
+   "bikes": 60,
+   "docks": 0,
+   "departures": 2.252232239665158,
+   "arrivals": 9.929288342264936
+  },
+  {
+   "id": "66dea7b5-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 53 St & 3 Ave",
+   "lat": 40.75763227739443,
+   "lon": -73.96930575370789,
+   "bikes": 20,
+   "docks": 19,
+   "departures": 15.808995900224438,
+   "arrivals": 25.95556343453112
+  },
+  {
+   "id": "8d097a6d-f17c-4195-9dd4-42527b371c71",
+   "name": "8 Ave & W 38 St",
+   "lat": 40.75461,
+   "lon": -73.99177,
+   "bikes": 1,
+   "docks": 61,
+   "departures": 16.594721442213682,
+   "arrivals": 19.683602741445707
+  },
+  {
+   "id": "1198e739-787c-4ce4-aa63-ffaf98506e9c",
+   "name": "7 Ave & W 55 St",
+   "lat": 40.764126,
+   "lon": -73.980973,
+   "bikes": 17,
+   "docks": 43,
+   "departures": 10.453053295663276,
+   "arrivals": 26.799741282285378
+  },
+  {
+   "id": "66dc85bb-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "W 42 St & 8 Ave",
+   "lat": 40.7575699,
+   "lon": -73.99098507,
+   "bikes": 1,
+   "docks": 36,
+   "departures": 4.391448293498004,
+   "arrivals": 4.49872705012017
+  },
+  {
+   "id": "66dc8d1d-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 30 St & Park Ave S",
+   "lat": 40.74444921,
+   "lon": -73.98303529,
+   "bikes": 25,
+   "docks": 39,
+   "departures": 13.044515941482585,
+   "arrivals": 14.643525093668444
+  },
+  {
+   "id": "d8e8d54b-be48-41c3-a27f-dfd888d8cf01",
+   "name": "E 39 St & 2 Ave",
+   "lat": 40.748033194287665,
+   "lon": -73.973827958107,
+   "bikes": 12,
+   "docks": 28,
+   "departures": 17.01792468621398,
+   "arrivals": 12.628772684248228
+  },
+  {
+   "id": "de0c1800-f7cc-41b4-ab7a-c9d219180d06",
+   "name": "E 39 St & Lexington Ave",
+   "lat": 40.749498546025194,
+   "lon": -73.97729203113158,
+   "bikes": 39,
+   "docks": 21,
+   "departures": 17.979490596763792,
+   "arrivals": 26.89878586131358
+  },
+  {
+   "id": "e6c2a46e-431a-4101-af84-870f660ff4cb",
+   "name": "E 27 St & Park Ave S",
+   "lat": 40.74275179648995,
+   "lon": -73.9847157150507,
+   "bikes": 18,
+   "docks": 49,
+   "departures": 13.445431195333603,
+   "arrivals": 26.89878586131358
+  },
+  {
+   "id": "1869743938848725856",
+   "name": "9 Ave & W 33 St",
+   "lat": 40.752568,
+   "lon": -73.996765,
+   "bikes": 7,
+   "docks": 26,
+   "departures": 26.936395581396724,
+   "arrivals": 38.009661908036946
+  },
+  {
+   "id": "1888015107269225164",
+   "name": "W 54 St & 9 Ave",
+   "lat": 40.76604,
+   "lon": -73.98737,
+   "bikes": 4,
+   "docks": 40,
+   "departures": 8.63386659680657,
+   "arrivals": 4.121100861642956
+  },
+  {
+   "id": "490ca6cc-c2a2-4838-acf0-4704ed60dc51",
+   "name": "W 47 St & 9 Ave",
+   "lat": 40.76153045158114,
+   "lon": -73.99007007479668,
+   "bikes": 13,
+   "docks": 38,
+   "departures": 10.776981715985201,
+   "arrivals": 4.660909630009801
+  }
+ ]
+}

@@ -98,10 +98,29 @@ def live_plan(
             source = "12-month averages (the weather forecast isn't available right now)"
 
     inst = build_instance(profile_rows, info, status, zone, start, day_type, params, rates)
+    return plan_view(inst, now_local, start, source)
+
+
+def recorded_plan(path: Path, vans: int) -> LivePlan:
+    """Plan a recorded morning: a planning problem saved by `plan-moves --at ...
+    --save-instance` (bike counts as recorded at that minute, expected riders as
+    predicted then). Only the number of vans can change."""
+    import dataclasses
+
+    from rebalancer.planner.run import load_instance
+
+    inst, start, source = load_instance(path)
+    params = dataclasses.replace(inst.params, vans=vans, solver_time_limit_s=APP_SOLVER_LIMIT_S)
+    inst = dataclasses.replace(inst, params=params)
+    return plan_view(inst, start.replace(tzinfo=NY), start, source)
+
+
+def plan_view(inst: Instance, now_local: datetime, start: datetime, source: str) -> LivePlan:
+    """Solve the van plan and build the map rows and the move list."""
     result = make_plan(inst)
     out = LivePlan(now_local, inst, result, score(inst, result), source)
 
-    h = params.horizon_min
+    h = inst.params.horizon_min
     for s in inst.stations:
         t = minutes_until_problem(s, h)
         running_out = s.departures > s.arrivals

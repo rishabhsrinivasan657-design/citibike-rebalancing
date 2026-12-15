@@ -139,3 +139,27 @@ def test_streamlit_page_renders(monkeypatch):
     labels = [m.label for m in at.metric]
     assert "Miss out, no vans" in labels and "Van trips" in labels
     assert at.dataframe  # the move list
+
+
+def test_recorded_plan_replans_a_saved_morning_with_any_number_of_vans(tmp_path):
+    from rebalancer.app_core import NY, live_plan, recorded_plan
+    from rebalancer.planner.run import save_instance
+
+    def refused(*_):
+        from rebalancer.forecast.predict import ModelNotApproved
+
+        raise ModelNotApproved("no")
+
+    start = datetime(2026, 11, 17, 8, 0)
+    live = live_plan(
+        "midtown", 1, 60, True, PROFILE, fake_live(), start.replace(tzinfo=NY), refused
+    )
+    path = tmp_path / "2026-11-17-0800.json"
+    save_instance(live.inst, start, "recorded at Tue Nov 17, 08:00 New York time", path)
+
+    out = recorded_plan(path, vans=2)
+    assert out.inst.params.vans == 2
+    assert out.demand_source.startswith("recorded at Tue Nov 17")
+    assert out.moves and out.moves[0]["Drop at"] == "Station a"
+    assert out.moves[0]["Loaded by"].startswith("08:")
+    assert out.score == live.score
