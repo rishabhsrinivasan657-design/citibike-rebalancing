@@ -1,0 +1,143 @@
+# Puts the 3D city app online as a Hugging Face Space, never untested:
+#   image  - build the exact image the Space runs, start it, test it in a headless browser
+#   deploy - upload to the Space and wait until it runs (skipped until the secrets exist)
+#   live   - the same browser test against the live Space
+# Runs after CI passes on main, after the replay data is rebuilt, or by hand.
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [ci, replay]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  image:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main # the latest main, including any replay data the bot just committed
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Build the Space image
+        run: docker build -f deploy/space/Dockerfile -t city3d .
+
+      - name: Start it
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          docker run -d --name city3d -e HF_TOKEN -p 7860:7860 city3d
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:7860/api/zones > /dev/null && { echo "up after ${i}x2 s"; exit 0; }
+            sleep 2
+          done
+          echo "::error::the app didn't answer within 120 s"; docker logs city3d; exit 1
+
+      - name: Install the test browser
+        run: uv run --no-project --with playwright --with pillow playwright install --with-deps chromium
+
+      - name: Test it in a headless browser
+        run: >
+          uv run --no-project --with playwright --with pillow
+          python tests/smoke/page_smoke.py http://localhost:7860 --screenshot image.png
+
+      - name: Save the screenshot and server log
+        if: always()
+        run: docker logs city3d > server.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-check
+          path: |
+            image.png
+            server.log
+          if-no-files-found: ignore
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      url: ${{ steps.upload.outputs.url }}
+    steps:
+      - name: Check the Space settings exist
+        id: ready
+        env:
+          HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_SPACE_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
+        run: |
+          missing=""
+          [ -n "$HF_SPACE" ] || missing="$missing the HF_SPACE variable,"
+          [ -n "$HF_SPACE_TOKEN" ] || missing="$missing the HF_SPACE_TOKEN secret,"
+          if [ -n "$missing" ]; then
+            echo "::notice::Not deploying yet: add${missing%,} in the repo's Actions settings."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.ready.outputs.go == 'true'
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+        if: steps.ready.outputs.go == 'true'
+      - name: Upload to the Space and wait until it runs
+        id: upload
+        if: steps.ready.outputs.go == 'true'
+        env:
+          HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_SPACE_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run --no-project --with "huggingface-hub>=0.25" python deploy/space/deploy.py
+
+  live:
+    needs: deploy
+    if: needs.deploy.outputs.url != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - name: Wait for the live app
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf "$URL/api/zones" > /dev/null && { echo "up"; exit 0; }
+            sleep 10
+          done
+          echo "::error::$URL didn't answer within 10 minutes"; exit 1
+      - name: Install the test browser
+        run: uv run --no-project --with playwright --with pillow playwright install --with-deps chromium
+      - name: Test the live app in a headless browser
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
+        run: >
+          uv run --no-project --with playwright --with pillow
+          python tests/smoke/page_smoke.py "$URL" --screenshot live.png
+      - name: Link it in the summary
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
+        run: echo "Live at $URL" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-check
+          path: live.png
+          if-no-files-found: ignore
