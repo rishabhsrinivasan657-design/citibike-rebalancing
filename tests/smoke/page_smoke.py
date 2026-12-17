@@ -135,7 +135,7 @@ def run(base: str, screenshot: str | None, channel: str | None = None) -> list[s
             page.wait_for_function(
                 "!document.body.classList.contains('replay')"
                 " && document.body.dataset.riders === '0'",
-                timeout=10000,
+                timeout=60000,  # software WebGL on CI draws a frame every few seconds
                 polling=200,
             )
             assert data("towers") > MIN_TOWERS, "live towers didn't come back"
