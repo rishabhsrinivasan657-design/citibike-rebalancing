@@ -85,9 +85,8 @@ def run(base: str, screenshot: str | None, channel: str | None = None) -> list[s
         page.wait_for_timeout(4000)  # let map tiles and towers finish drawing
 
         def not_blank():
-            png = page.locator("#map canvas").screenshot()
-            if screenshot:
-                page.screenshot(path=screenshot)
+            # one full-page shot, with time to spare: CI draws in software, slowly
+            png = page.screenshot(path=screenshot, timeout=120000)
             n = distinct_colours(png)
             assert n >= 50, f"the map looks blank ({n} colours)"
 
