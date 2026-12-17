@@ -289,6 +289,11 @@ function hud(now) {
     counts();
     if (picked) card();
   }
+  // for the browser smoke test (tests/smoke/page_smoke.py): what is drawn right now
+  const d = document.body.dataset;
+  d.towers = list.length;
+  d.arcs = arcs.length;
+  d.riders = mode === 'replay' ? activeRides(R.rides, T).length : 0;
 }
 
 // --- views and loop -----------------------------------------------------------
@@ -312,6 +317,7 @@ function frame(now) {
   chase(dt);
   hud(now);
   overlay.setProps({ layers: layers() });
+  document.body.dataset.ready = '1';
   requestAnimationFrame(frame);
 }
 
